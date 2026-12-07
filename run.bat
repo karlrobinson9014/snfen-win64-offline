@@ -5,7 +5,7 @@ rem Usage: run.bat INPUT [INPUT ...] --out OUTDIR [--dpi 500] [--mask auto|FILE|
 set "HERE=%~dp0"
 set KERAS_BACKEND=tensorflow
 set TF_CPP_MIN_LOG_LEVEL=2
-set TF_ENABLE_ONEDNN_OPTS=1
+set TF_ENABLE_ONEDNN_OPTS=0
 "%HERE%python\python.exe" "%HERE%app\snfen_pipeline.py" %*
 set RC=%ERRORLEVEL%
 endlocal & exit /b %RC%
