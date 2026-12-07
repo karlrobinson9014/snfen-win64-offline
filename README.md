@@ -1,47 +1,49 @@
-# SNFEN 잠재지문 복원: Windows 오프라인 버전
+# SNFEN latent fingerprint enhancement: Windows offline bundle
 
-인터넷 연결도, 설치도 필요 없습니다. 압축을 풀고 바로 실행하면 됩니다.
+No internet connection and no installation needed. Unzip it and run it.
 
-## 요구 사항
-- Windows 10 또는 11, 64비트
-- AVX를 지원하는 x64 CPU (2013년 이후 Intel/AMD 대부분)
-- 디스크 여유 공간 약 2GB
+## Download
+Get `snfen-win64.zip` from [Releases](https://github.com/karlrobinson9014/snfen-win64-offline/releases).
+This repository holds only the wrapper sources. The release zip is the runnable bundle with Python, the libraries and the model weights.
 
-Python, Visual C++ 런타임, 각종 라이브러리, 모델 가중치가 모두 이 폴더 안에 들어 있습니다.
+## Requirements
+- Windows 10 or 11, 64-bit
+- An x64 CPU with AVX support (most Intel/AMD CPUs from 2013 onward)
+- About 2 GB of free disk space
 
-## 1. 동작 확인
-`test.bat`을 더블클릭합니다. 마지막에 `SELF-TEST OK`가 나오면 정상이고, 결과는 `out_test\` 폴더에 생깁니다.
+Python, the Visual C++ runtime, all libraries and the model weights are included in the bundle.
 
-## 2. 사용법
-명령 프롬프트(cmd)를 열고 이 폴더로 이동한 뒤 실행합니다.
+## 1. Self-test
+Double-click `test.bat`. If it ends with `SELF-TEST OK`, everything works, and the results are in the `out_test\` folder.
+
+## 2. Usage
+Open a Command Prompt (cmd), change to the bundle folder and run:
 
 ```
-run.bat C:\지문폴더 --out C:\결과 --viz
-run.bat 지문.png --out 결과 --dpi 1000
-run.bat 지문.png --mask 지문_마스크.png --out 결과
+run.bat C:\fingerprints --out C:\results --viz
+run.bat print.png --out results --dpi 1000
+run.bat print.png --mask print_mask.png --out results
 ```
 
-옵션:
-- `--dpi N`: 입력 해상도 (기본 500)
-- `--mask auto|파일|폴더`: auto는 SUFS 자동 분할입니다. 폴더를 주면 `<이름>.fg.png` 또는 `<이름>.png`를 찾습니다.
+Options:
+- `--dpi N`: input resolution (default 500)
+- `--mask auto|FILE|DIR`: `auto` uses SUFS automatic segmentation. With a directory, it looks for `<name>.fg.png` or `<name>.png`.
 - `--enhancer SNFEN|GBFEN`
 - `--minutiae SBMEX|LEADER|none`
-- `--viz`: 오버레이 이미지도 저장
-- `--threads N`: CPU 스레드 수 (기본 4)
+- `--viz`: also save overlay images
+- `--threads N`: number of CPU threads (default 4)
 
-## 출력 파일 (이미지마다)
-- `_enhanced.png`: 흰 융선
-- `_enhanced_inverted.png`: 검은 융선 (감정·AFIS용)
+## Output files (per image)
+- `_enhanced.png`: white ridges
+- `_enhanced_inverted.png`: black ridges, for examiners and AFIS
 - `_mask.png`
 - `_minutiae.json`
 - `_features500.npz`
-- `summary.json`: 단계별 처리 시간
+- `summary.json`: per-stage timings
 
-## 참고
-- 방법: R. Cappelli, arXiv:2603.19004. 코드와 가중치는 pyfing (MIT, `LICENSE-pyfing`)입니다.
-- 첫 실행은 모델을 불러오느라 몇 초 더 걸립니다.
-- `samples\synthetic_fingerprint.png`는 실제 지문이 아닌 합성 패턴입니다(동작 확인용). 제3자 라이선스는 `THIRD_PARTY_NOTICES.md`를 보세요.
-- 논문의 SD27 수치와 비교하려면 `--mask`로 정답 마스크를 직접 주세요.
-
-## 다운로드
-Releases의 `snfen-win64.zip`을 받으세요. 이 저장소에는 래퍼 소스만 있고, Python/라이브러리/가중치가 모두 든 실행 묶음은 release 파일입니다.
+## Notes
+- Method: R. Cappelli, "Unleashing the Power of Simplicity: A Minimalist Strategy for State-of-the-Art Fingerprint Enhancement", arXiv:2603.19004. Code and weights come from pyfing (MIT, see `LICENSE-pyfing`).
+- The first run takes a few extra seconds while the models load.
+- `samples\synthetic_fingerprint.png` is a synthetic pattern, not a real fingerprint, and is meant only for the self-test. For third-party licenses, see `THIRD_PARTY_NOTICES.md`.
+- To compare with the paper's NIST SD27 results, supply ground-truth masks with `--mask`.
+- Tested offline under Wine 11.0 on Linux. Not yet tested on a physical Windows machine.
